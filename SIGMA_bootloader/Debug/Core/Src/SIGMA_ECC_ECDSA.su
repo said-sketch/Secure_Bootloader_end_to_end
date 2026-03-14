@@ -1,0 +1,1 @@
+SIGMA_ECC_ECDSA.c:10:9:SIGMA_Boot_VerifySignature	256	static

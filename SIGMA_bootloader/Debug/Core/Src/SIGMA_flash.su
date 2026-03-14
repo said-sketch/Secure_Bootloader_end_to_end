@@ -1,0 +1,10 @@
+SIGMA_flash.c:19:17:SIGMA_Flash_GetSector	16	static
+SIGMA_flash.c:31:10:SIGMA_UART_ReadExact	32	static
+SIGMA_flash.c:42:6:SIGMA_Boot_SendAck	16	static
+SIGMA_flash.c:47:6:SIGMA_Boot_SendErr	16	static
+SIGMA_flash.c:52:16:SIGMA_Boot_FlashChunks	32	static
+SIGMA_flash.c:93:6:SIGMA_Boot_HandleFlash	24	static
+SIGMA_flash.c:134:16:SIGMA_Flash_Erase	56	static
+SIGMA_flash.c:160:16:SIGMA_Flash_Write	40	static
+SIGMA_flash.c:192:16:SIGMA_Flash_Read	32	static
+SIGMA_flash.c:207:6:SIGMA_Boot_JumpToApplication	32	static,ignoring_inline_asm
