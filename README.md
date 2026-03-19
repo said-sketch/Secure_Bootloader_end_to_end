@@ -5,7 +5,7 @@ A secure bootloader for STM32F411 that verifies firmware authenticity and integr
 ---
 # SIGMA Secure Bootloader
 
-![SIGMA UI](images/Capture.PNG)
+![SIGMA UI](images/1.PNG)
 
 ---
 ## What it does
@@ -90,7 +90,8 @@ pip install pyserial cryptography PyQt5
 ```
 
 STM32 side uses STM32CubeIDE with the STM32 Cryptographic Library (CMOX) enabled.
-
+the link of middleware crypto of STM32 :
+https://www.st.com/en/embedded-software/x-cube-cryptolib.html
 ---
 
 ## Getting started

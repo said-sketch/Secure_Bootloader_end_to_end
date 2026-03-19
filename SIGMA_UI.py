@@ -98,7 +98,7 @@ QLineEdit {{
 QLineEdit:focus {{ border-color: {ACCENT}; }}
 QTextEdit {{
     background-color: #010409;
-    color: #00FF88;
+    color: #E6EDF3;
     border: 1px solid {BORDER};
     border-radius: 6px;
     padding: 8px;
@@ -235,7 +235,7 @@ class FlashWorker(QThread):
         while time.time() - start < timeout:
             b = self.ser.read(1)   # ← blocking, bla in_waiting check
             if b:
-                self.log.emit(f"[RX RAW]: {b.hex()}", TEXT_DIM)
+                self.log.emit(f"[RX RAW]: {b.hex()}", LOGO)
                 if b == expected:
                     return True
                 if b == ERR:
@@ -248,7 +248,7 @@ class FlashWorker(QThread):
         self.ser.write(data)
         self.ser.flush()
         time.sleep(0.01)
-        self.log.emit(f"[TX]: {data.hex() if len(data) > 4 else data}", TEXT_DIM)
+        self.log.emit(f"[TX]: {data.hex() if len(data) > 4 else data}", TEXT)
 
     def run(self):
         self.log.emit("[FLASH] Waiting erase ACK...", YELLOW)
@@ -256,7 +256,7 @@ class FlashWorker(QThread):
             self.log.emit("[FLASH] Erase failed!", RED)
             self.done.emit(False)
             return
-        self.log.emit("[FLASH] Erase OK ✓", GREEN)
+        self.log.emit("[FLASH] Erase OK", GREEN)
 
         # ===== TEST 1: corrupt firmware AFTER signing (integrity) =====
         #self.firmware = bytearray(self.firmware)
@@ -284,7 +284,7 @@ class FlashWorker(QThread):
             offset   += chunk_size
             pct = int((offset / total) * 100)
             self.progress.emit(pct)
-            self.log.emit(f"[FLASH] Chunk {chunk_id:03d} ✓  ({offset}/{total} bytes)", TEXT_DIM)
+            self.log.emit(f"[FLASH] Chunk {chunk_id:03d} ✓  ({offset}/{total} bytes)", YELLOW)
 
         self.log.emit("[FLASH] Sending END marker...", YELLOW)
         self._send(END.to_bytes(2, 'little'))
@@ -430,8 +430,8 @@ class SIGMAApp(QMainWindow):
         txt_col.setSpacing(2)
         t = QLabel("SIGMA Embedded")
         t.setStyleSheet(f"color:{LOGO}; font-size:26px; font-weight:700; letter-spacing:2px;")
-        s = QLabel("Secure Flash in STM32F411 | ECC P-256 + SHA-256")
-        s.setStyleSheet(f"color:{TEXT_DIM}; font-size:14px;")
+        s = QLabel("Secure Flash in STM32F411 | ECDSA P-256 + SHA-256")
+        s.setStyleSheet(f"color:{LOGO}; font-size:14px;")
         txt_col.addWidget(t)
         txt_col.addWidget(s)
         lo.addLayout(txt_col)
@@ -825,9 +825,9 @@ class SIGMAApp(QMainWindow):
         self._log("Disconnected", RED)
 
     def _on_serial_rx(self, text):
-        self.app_rx.append(f'<span style="color:{GREEN}">[APP RX] {text}</span>')
+        self.app_rx.append(f'<span style="color:{LOGO}">{text}</span>')
         self.app_rx.moveCursor(QTextCursor.End)
-        self._log(f"[APP RX] {text.strip()}", GREEN)
+        self._log(f"{text.strip()}", LOGO)
 
     # ══════════════════════════════════════════
     #  KEY MANAGEMENT
@@ -1081,8 +1081,8 @@ class SIGMAApp(QMainWindow):
             return
         self.ser.write(cmd_byte)
         self.ser.flush()
-        self._log(f"[TX] {label} ({cmd_byte})", ACCENT)
-        self.app_rx.append(f'<span style="color:{ACCENT}">[TX] {label}</span>')
+        self._log(f"[TX] {label} ({cmd_byte})", LOGO)
+        self.app_rx.append(f'<span style="color:{LOGO}">[TX] {label}</span>')
 
     def _app_reset(self):
         if not self._check_ready():
