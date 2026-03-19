@@ -3,11 +3,13 @@
 A secure bootloader for STM32F411 that verifies firmware authenticity and integrity using ECDSA P-256 and SHA-256 before allowing execution. Comes with a Python host tool and a PyQt5 desktop interface for signing and flashing firmware over UART.
 
 ---
-# SIGMA Secure Bootloader
 
 ![SIGMA UI](images/1.PNG)
+![SIGMA UI](images/2.PNG)
+![SIGMA UI](images/3.PNG)
 
 ---
+
 ## What it does
 
 When you flash new firmware to the STM32F411, the bootloader does not just write it and jump. It first verifies that the firmware was signed by someone who holds the private key, and that nothing was changed during transfer. Only if both checks pass does it allow the application to run. If anything looks wrong, it erases the flash and refuses to execute.
@@ -85,13 +87,14 @@ SIGMA-Secure-Bootloader/
 
 Python dependencies:
 
-```
+```bash
 pip install pyserial cryptography PyQt5
 ```
 
-STM32 side uses STM32CubeIDE with the STM32 Cryptographic Library (CMOX) enabled.
-the link of middleware crypto of STM32 :
-https://www.st.com/en/embedded-software/x-cube-cryptolib.html
+The STM32 side uses STM32CubeIDE with the STM32 Cryptographic Library (CMOX) enabled.
+
+Middleware crypto library for STM32: [X-CUBE-CRYPTOLIB](https://www.st.com/en/embedded-software/x-cube-cryptolib.html)
+
 ---
 
 ## Getting started
@@ -110,7 +113,7 @@ Go to the Flash tab. Browse to your compiled `SIGMA_app.bin`. Click Sign. The to
 
 Connect your board over UART (default COM4, 115200 baud). Press Reset on the board. Click Flash Firmware. The tool syncs with the bootloader, sends the firmware in chunks, sends the signature, and waits for the verification result.
 
-If everything is correct you will see "Signature VALID" and the board jumps to your application.
+If everything is correct you will see `Signature VALID` and the board jumps to your application.
 
 ---
 
